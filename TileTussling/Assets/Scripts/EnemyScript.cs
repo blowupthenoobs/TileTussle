@@ -18,7 +18,7 @@ public class EnemyScript : TileItemScript
         {
             path obj = new path();
             obj.actionList = new List<MoveAction>();
-            obj.actionCost = 0;
+            obj.actionCost = 10000000; //changed to be absurdly high to prevent future issues with current logic
             return obj;
         }
 
@@ -41,10 +41,66 @@ public class EnemyScript : TileItemScript
             Destroy(gameObject);
     }
 
-    public void Temp(TileScript target)
+    private IEnumerator FollowPath(path trail)
     {
-        CalculateCostToEachTile();
-        Debug.Log(GetPathToTile(target).actionCost);
+        yield return null;
+
+        var lastWayPoint = transform.position;
+        var currentTravelIndex = 0;
+        var currentTileToTravelTo = transform.parent.GetComponent<TileScript>();
+        while(currentTravelIndex < 5)
+        {
+            if(trail[currentTravelIndex].heldItem == null)
+            {
+                // transform.position = Vector2.MoveTowards(transform.position, (Vector2)lastWayPoint + GetDirectionOfAction(path[0]), moveSpeed * Time.deltaTime);
+                transform.position = Vector2.MoveTowards(transform.position, trail[currentTravelIndex].gameObject.transform.position, moveSpeed * Time.deltaTime);
+
+                if(transform.position == currentTileToTravelTo.gameObject.transform.position)
+                {
+                    transform.parent.gameObject.GetComponent<TileScript>().PassHeldItemToDirection(GetDirectionOfAction(trail[currentTravelIndex]));
+                    lastWayPoint = transform.position;
+                }
+                yield return null;
+            }
+            else
+            {
+                transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(path[0])).DamageHeldItem();
+                Debug.Log("Did an attack >:D");
+                path.RemoveAt(0);
+            }
+        }
+
+        executingMoves = false;
+        ResetMovementPath();
+        movementMarker.SetActive(true);
+    }
+    private path GetPathToPlayer()
+    {
+        var target = PlayerScript.player.transform.parent.GetComponent<TileScript>();
+        var topPath = GetPathToTile(target.topTile);
+        var bottomPath = GetPathToTile(target.bottomTile);
+        var leftPath = GetPathToTile(target.leftTile);
+        var rightPath = GetPathToTile(target.rightTile);
+
+        List<path> cheapestPaths = new List<path>();
+        int cheapestCost = topPath.actionCost;
+        if(bottomPath.actionCost < cheapestCost)
+            cheapestCost = bottomPath.actionCost;
+        if(leftPath.actionCost < cheapestCost)
+            cheapestCost = leftPath.actionCost;
+        if(rightPath.actionCost < cheapestCost)
+            cheapestCost = rightPath.actionCost;
+
+        if(cheapestCost == topPath.actionCost)
+            cheapestPaths.Add(topPath);
+        if(cheapestCost == bottomPath.actionCost)
+            cheapestPaths.Add(bottomPath);
+        if(cheapestCost == leftPath.actionCost)
+            cheapestPaths.Add(leftPath);
+        if(cheapestCost == rightPath.actionCost)
+            cheapestPaths.Add(rightPath);
+        
+        return cheapestPaths[Random.Range(0, cheapestPaths.Count)];
     }
 
     private path GetPathToTile(TileScript target)
@@ -75,6 +131,7 @@ public class EnemyScript : TileItemScript
         var startingTile = transform.parent.gameObject.GetComponent<TileScript>();
         var pathStart = path.startNewPath();
         pathStart.finalPosition = startingTile;
+        pathStart.actionCost = 0;
         paths.Add(pathStart);
         CalculateAdjacentPathings(pathStart);
     }
@@ -103,7 +160,7 @@ public class EnemyScript : TileItemScript
 
             if(newTile.heldItem != null)
                 newPath.actionCost += obstacleInPathPenalty;
-            // if(newTile.heldItem != null)
+            // if(newTile.heldItem != null) //This thing causes a lot of lag, lol
             //     Debug.Log(newTile.heldItem);
             bool isCheapestPath = true;
             for(int i = 0; i < paths.Count; i++)
@@ -142,5 +199,51 @@ public class EnemyScript : TileItemScript
         // Maybe use A* algorithm?
         var distanceToCross = PlayerScript.player.transform.position - transform.position;
 
+    }
+    
+    public MoveAction GetActionFromDirection(Vector2 direction)
+    {
+        if(direction == Vector2.up)
+            return MoveAction.up;
+        if(direction == Vector2.down)
+            return MoveAction.down;
+        if(direction == Vector2.left)
+            return MoveAction.left;
+        if(direction == Vector2.right)
+            return MoveAction.right;
+        
+        Debug.Log("no listed action for following direction");
+        Debug.Log(direction);
+        return MoveAction.up;
+    }
+    public MoveAction GetAttackFromDirection(Vector2 direction)
+    {
+        if(direction == Vector2.up)
+            return MoveAction.attackUp;
+        if(direction == Vector2.down)
+            return MoveAction.attackDown;
+        if(direction == Vector2.left)
+            return MoveAction.attackLeft;
+        if(direction == Vector2.right)
+            return MoveAction.attackRight;
+        
+        Debug.Log("no listed action for following direction");
+        Debug.Log(direction);
+        return MoveAction.up;
+    }
+
+    public Vector2 GetDirectionOfAction(MoveAction action)
+    {
+        if(action == MoveAction.up || action == MoveAction.attackUp)
+            return Vector2.up;
+        if(action == MoveAction.down || action == MoveAction.attackDown)
+            return Vector2.down;
+        if(action == MoveAction.left || action == MoveAction.attackLeft)
+            return Vector2.left;
+        if(action == MoveAction.right || action == MoveAction.attackRight)
+            return Vector2.right;
+        
+        Debug.Log("unlisted action: " + action);
+        return Vector2.zero;
     }
 }
