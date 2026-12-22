@@ -19,7 +19,6 @@ public class CameraControls : MonoBehaviour
     
     void Update()
     {
-        Debug.Log(cam);
         if(Input.GetMouseButtonDown(2))
             clickedPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
@@ -42,7 +41,7 @@ public class CameraControls : MonoBehaviour
             TileScript.clearTileEffects.Invoke();
             var clickPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             clickPoint += new Vector3(.5f, .5f);
-            TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>().GetTilesOfDistance(4);
+            // TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>().GetTilesOfDistance(4);
             EnemyScript.Instance.Temp(TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>());
         }
 

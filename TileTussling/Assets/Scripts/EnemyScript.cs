@@ -103,7 +103,8 @@ public class EnemyScript : TileItemScript
 
             if(newTile.heldItem != null)
                 newPath.actionCost += obstacleInPathPenalty;
-            
+            // if(newTile.heldItem != null)
+            //     Debug.Log(newTile.heldItem);
             bool isCheapestPath = true;
             for(int i = 0; i < paths.Count; i++)
             {
