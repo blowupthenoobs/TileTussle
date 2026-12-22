@@ -9,6 +9,7 @@ public class EnemyScript : TileItemScript
     public enum MoveAction {up, down, left, right, attackUp, attackDown, attackLeft, attackRight};
     [SerializeField] int obstacleInPathPenalty;
     [SerializeField] float moveSpeed;
+    [SerializeField] int moveActions;
     private struct path
     {
         public List<MoveAction> actionList;
@@ -61,22 +62,17 @@ public class EnemyScript : TileItemScript
     private IEnumerator FollowPath(List<MoveAction> trail)
     {
         yield return null;
-        
-        foreach(MoveAction action in trail)
-        {
-            Debug.Log(action);
-        }
 
         var lastWayPoint = transform.position;
         var spacesTraveled = 0;
 
-        while(spacesTraveled < 2 || spacesTraveled >= trail.Count - 1)
+        while(spacesTraveled < moveActions || spacesTraveled >= trail.Count - 1)
         {
-            if(transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])))
+            if(transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).heldItem == null)
             {
                 transform.position = Vector2.MoveTowards(transform.position, (Vector2)lastWayPoint + GetDirectionOfAction(trail[spacesTraveled]), moveSpeed * Time.deltaTime);
 
-                if(transform.position == lastWayPoint + (Vector3)GetDirectionOfAction(trail[0]))
+                if(transform.position == lastWayPoint + (Vector3)GetDirectionOfAction(trail[spacesTraveled]))
                 {
                     Debug.Log(trail[spacesTraveled]);
                     Debug.Log(spacesTraveled);
@@ -90,9 +86,11 @@ public class EnemyScript : TileItemScript
             {
                 transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).DamageHeldItem();
                 Debug.Log("Did an attack >:D");
-                spacesTraveled = 5;
+                spacesTraveled = moveActions;
             }
         }
+
+        Debug.Log("finished");
     }
 
     private path GetPathToPlayer()

@@ -100,3 +100,4 @@ MonoBehaviour:
   hp: 1
   obstacleInPathPenalty: 4
   moveSpeed: 5
+  moveActions: 5
