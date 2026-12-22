@@ -32,7 +32,10 @@ public class TileManagerScript : MonoBehaviour
             Instance=this;
         else
             Destroy(gameObject);
+    }
 
+    void Start()
+    {
         GenerateGrid();
         RandomlyGenerateObstical(3, rock);
     }

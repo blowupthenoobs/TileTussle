@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class EnemyScript : TileItemScript
 {
+    public static EnemyScript Instance;
     public enum MoveAction {up, down, left, right, attackUp, attackDown, attackLeft, attackRight};
     [SerializeField] int obstacleInPathPenalty;
     private struct path
@@ -32,18 +33,50 @@ public class EnemyScript : TileItemScript
 
     private List<path> paths = new List<path>();
 
+    void Awake()
+    {
+        if(Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
+    }
+
+    public void Temp(TileScript target)
+    {
+        CalculateCostToEachTile();
+        Debug.Log(GetPathToTile(target).actionCost);
+    }
+
+    private path GetPathToTile(TileScript target)
+    {
+        List<path> possiblePaths = new List<path>();
+        foreach(path potential in paths)
+        {
+            if(potential.finalPosition == target)
+                possiblePaths.Add(potential);;
+        }
+
+        if(possiblePaths.Count > 0)
+            return possiblePaths[Random.Range(0, possiblePaths.Count)];
+        else
+        {
+            Debug.Log("invalid Tile");
+            return new path();
+        }
+    }
+
     private void CalculateCostToEachTile()
     {
         // trick is to start from your tile, and get every direction from there. After assigning those tiles a path, you make new paths continuing from the old ones.
         //If the paths lead up to the same spaces as a previous path, compare costs. If one of them is higher, delete it from the list.
         //Should theoretically end once all tiles have been assigned a cost to get to them
 
+        paths.Clear(); //Remove them old invalid paths
         var startingTile = transform.parent.gameObject.GetComponent<TileScript>();
         var pathStart = path.startNewPath();
         pathStart.finalPosition = startingTile;
         paths.Add(pathStart);
-
-
+        CalculateAdjacentPathings(pathStart);
     }
 
     private void CalculateAdjacentPathings(path originalPath)
@@ -71,9 +104,28 @@ public class EnemyScript : TileItemScript
             if(newTile.heldItem != null)
                 newPath.actionCost += obstacleInPathPenalty;
             
+            bool isCheapestPath = true;
             for(int i = 0; i < paths.Count; i++)
             {
-                
+                if(paths[i].finalPosition == newTile)
+                {
+                    if(paths[i].actionCost > newPath.actionCost)
+                    {
+                        paths.RemoveAt(i);
+                        i--; // Needs to repeat the index since we're removing the one it's currently on
+                    }
+                    else if(paths[i].actionCost < newPath.actionCost)
+                    {
+                        isCheapestPath = false;
+                        break;
+                    }
+                }
+            }
+
+            if(isCheapestPath)
+            {
+                paths.Add(newPath);
+                CalculateAdjacentPathings(newPath);
             }
         }
     }
