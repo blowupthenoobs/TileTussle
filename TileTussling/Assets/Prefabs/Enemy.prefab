@@ -99,3 +99,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: 1
   obstacleInPathPenalty: 4
+  moveSpeed: 5

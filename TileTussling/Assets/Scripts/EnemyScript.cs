@@ -8,6 +8,7 @@ public class EnemyScript : TileItemScript
     public static EnemyScript Instance;
     public enum MoveAction {up, down, left, right, attackUp, attackDown, attackLeft, attackRight};
     [SerializeField] int obstacleInPathPenalty;
+    [SerializeField] float moveSpeed;
     private struct path
     {
         public List<MoveAction> actionList;
@@ -18,7 +19,7 @@ public class EnemyScript : TileItemScript
         {
             path obj = new path();
             obj.actionList = new List<MoveAction>();
-            obj.actionCost = 10000000; //changed to be absurdly high to prevent future issues with current logic
+            obj.actionCost = 0;
             return obj;
         }
 
@@ -31,6 +32,8 @@ public class EnemyScript : TileItemScript
         }
     }
 
+    private path invalid = new path();
+
     private List<path> paths = new List<path>();
 
     void Awake()
@@ -39,43 +42,62 @@ public class EnemyScript : TileItemScript
             Instance = this;
         else
             Destroy(gameObject);
+        
+        invalid.actionCost = 10000;
+        invalid.actionList = null;
     }
 
-    private IEnumerator FollowPath(path trail)
+    public void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Space))
+            GetToPlayer();
+    }
+
+    public void GetToPlayer()
+    {
+        StartCoroutine(FollowPath(new List<MoveAction>(GetPathToPlayer().actionList)));
+    }
+
+    private IEnumerator FollowPath(List<MoveAction> trail)
     {
         yield return null;
+        
+        foreach(MoveAction action in trail)
+        {
+            Debug.Log(action);
+        }
 
         var lastWayPoint = transform.position;
-        var currentTravelIndex = 0;
-        var currentTileToTravelTo = transform.parent.GetComponent<TileScript>();
-        while(currentTravelIndex < 5)
-        {
-            if(trail[currentTravelIndex].heldItem == null)
-            {
-                // transform.position = Vector2.MoveTowards(transform.position, (Vector2)lastWayPoint + GetDirectionOfAction(path[0]), moveSpeed * Time.deltaTime);
-                transform.position = Vector2.MoveTowards(transform.position, trail[currentTravelIndex].gameObject.transform.position, moveSpeed * Time.deltaTime);
+        var spacesTraveled = 0;
 
-                if(transform.position == currentTileToTravelTo.gameObject.transform.position)
+        while(spacesTraveled < 2 || spacesTraveled >= trail.Count - 1)
+        {
+            if(transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])))
+            {
+                transform.position = Vector2.MoveTowards(transform.position, (Vector2)lastWayPoint + GetDirectionOfAction(trail[spacesTraveled]), moveSpeed * Time.deltaTime);
+
+                if(transform.position == lastWayPoint + (Vector3)GetDirectionOfAction(trail[0]))
                 {
-                    transform.parent.gameObject.GetComponent<TileScript>().PassHeldItemToDirection(GetDirectionOfAction(trail[currentTravelIndex]));
+                    Debug.Log(trail[spacesTraveled]);
+                    Debug.Log(spacesTraveled);
+                    transform.parent.gameObject.GetComponent<TileScript>().PassHeldItemToDirection(GetDirectionOfAction(trail[spacesTraveled]));
                     lastWayPoint = transform.position;
+                    spacesTraveled++;
                 }
                 yield return null;
             }
             else
             {
-                transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(path[0])).DamageHeldItem();
+                transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).DamageHeldItem();
                 Debug.Log("Did an attack >:D");
-                path.RemoveAt(0);
+                spacesTraveled = 5;
             }
         }
-
-        executingMoves = false;
-        ResetMovementPath();
-        movementMarker.SetActive(true);
     }
+
     private path GetPathToPlayer()
     {
+        CalculateCostToEachTile();
         var target = PlayerScript.player.transform.parent.GetComponent<TileScript>();
         var topPath = GetPathToTile(target.topTile);
         var bottomPath = GetPathToTile(target.bottomTile);
@@ -117,7 +139,7 @@ public class EnemyScript : TileItemScript
         else
         {
             Debug.Log("invalid Tile");
-            return new path();
+            return invalid;
         }
     }
 
