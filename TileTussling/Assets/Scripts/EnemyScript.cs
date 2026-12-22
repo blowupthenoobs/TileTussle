@@ -10,6 +10,8 @@ public class EnemyScript : TileItemScript
     [SerializeField] int obstacleInPathPenalty;
     [SerializeField] float moveSpeed;
     [SerializeField] int moveActions;
+    public bool executingMoves;
+
     private struct path
     {
         public List<MoveAction> actionList;
@@ -50,8 +52,8 @@ public class EnemyScript : TileItemScript
 
     public void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Space))
-            GetToPlayer();
+        // if(Input.GetKeyDown(KeyCode.Space))
+        //     GetToPlayer();
     }
 
     public void GetToPlayer()
@@ -61,12 +63,14 @@ public class EnemyScript : TileItemScript
 
     private IEnumerator FollowPath(List<MoveAction> trail)
     {
+        executingMoves = true;
         yield return null;
 
         var lastWayPoint = transform.position;
         var spacesTraveled = 0;
+        var brokeWall = false;
 
-        while(spacesTraveled < moveActions || spacesTraveled >= trail.Count - 1)
+        while(spacesTraveled < moveActions && !brokeWall)
         {
             if(transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).heldItem == null)
             {
@@ -74,8 +78,6 @@ public class EnemyScript : TileItemScript
 
                 if(transform.position == lastWayPoint + (Vector3)GetDirectionOfAction(trail[spacesTraveled]))
                 {
-                    Debug.Log(trail[spacesTraveled]);
-                    Debug.Log(spacesTraveled);
                     transform.parent.gameObject.GetComponent<TileScript>().PassHeldItemToDirection(GetDirectionOfAction(trail[spacesTraveled]));
                     lastWayPoint = transform.position;
                     spacesTraveled++;
@@ -85,12 +87,15 @@ public class EnemyScript : TileItemScript
             else
             {
                 transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).DamageHeldItem();
-                Debug.Log("Did an attack >:D");
-                spacesTraveled = moveActions;
+                // Debug.Log("Did an attack >:D");
+                brokeWall = true;
             }
         }
 
-        Debug.Log("finished");
+        if(spacesTraveled == trail.Count && !brokeWall)
+            Debug.Log("Caught Player :O");
+        
+        executingMoves = false;
     }
 
     private path GetPathToPlayer()
@@ -136,7 +141,7 @@ public class EnemyScript : TileItemScript
             return possiblePaths[Random.Range(0, possiblePaths.Count)];
         else
         {
-            Debug.Log("invalid Tile");
+            // Debug.Log("invalid Tile");
             return invalid;
         }
     }

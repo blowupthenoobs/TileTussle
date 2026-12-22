@@ -79,7 +79,6 @@ public class CameraControls : MonoBehaviour
 
     public static void UpdateBounds()
     {
-        Debug.Log(cam.aspect);
         var maxHeight = (upperBounds.y - lowerBounds.y) / 2;
         var maxWidth = (upperBounds.x - lowerBounds.x) / (cam.aspect * 2);
 

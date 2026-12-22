@@ -38,7 +38,7 @@ public class PlayerScript : TileItemScript
             if(Input.GetKeyDown(KeyCode.D))
                 PlanMove(Vector2.right);
             
-            if(Input.GetKeyDown(KeyCode.Return))
+            if(Input.GetKeyDown(KeyCode.Return) && !EnemyScript.Instance.executingMoves)
                 StartCoroutine(ExecuteMoves());
         }
         
@@ -154,7 +154,7 @@ public class PlayerScript : TileItemScript
                 else
                 {
                     transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(path[0])).DamageHeldItem();
-                    Debug.Log("Did an attack >:D");
+                    // Debug.Log("Did an attack >:D");
                     path.RemoveAt(0);
                 }
             }
@@ -164,6 +164,7 @@ public class PlayerScript : TileItemScript
             movementMarker.SetActive(true);
         }
         
+        EnemyScript.Instance.GetToPlayer();
     }
 
     public void ResetMovementPath()
