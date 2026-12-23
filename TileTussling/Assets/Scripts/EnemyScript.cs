@@ -70,7 +70,7 @@ public class EnemyScript : TileItemScript
         var spacesTraveled = 0;
         var brokeWall = false;
 
-        while(spacesTraveled < moveActions && !brokeWall)
+        while(spacesTraveled < moveActions && spacesTraveled < trail.Count && !brokeWall)
         {
             if(transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).heldItem == null)
             {

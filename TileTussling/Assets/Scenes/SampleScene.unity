@@ -166,8 +166,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84e88680a6d7ffd4aaa45902476f3c53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 30
-  height: 20
   tilePrefab: {fileID: 1569667886038539282, guid: 39edb6c27681c834082140f5a457d45b, type: 3}
   cameraObject: {fileID: 519420028}
   mapData: {fileID: 11400000, guid: c9e8fe7597a938746a5ab226f62cb4b6, type: 2}

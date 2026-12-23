@@ -17,6 +17,11 @@ public class PlayerScript : TileItemScript
     [SerializeField] Color attackMarkerColor;
     private LineRenderer lineRender;
 
+
+    //Animations Stuffs
+    [SerializeField] Animator playerSpriteAnimator;
+    [SerializeField] Animator swordAnimator;
+
     void Awake()
     {
         player = gameObject;
@@ -41,11 +46,12 @@ public class PlayerScript : TileItemScript
             if(Input.GetKeyDown(KeyCode.Return) && !EnemyScript.Instance.executingMoves)
                 StartCoroutine(ExecuteMoves());
         }
-        
     }
 
     public void PlanMove(Vector2 move)
     {
+        movementMarker.SetActive(true);
+
         if(path.Count == 0)
         {
             AddMoveAction(move);
@@ -55,6 +61,9 @@ public class PlayerScript : TileItemScript
             path.RemoveAt(path.Count -1);
             lineRender.positionCount--;
             movementMarker.transform.position = movementMarker.transform.position + (Vector3)move;
+
+            if(path.Count == 0)
+                movementMarker.SetActive(false);
         }
         else if(!IsAttackAction(path[path.Count - 1]))
         {
@@ -131,6 +140,7 @@ public class PlayerScript : TileItemScript
     public IEnumerator ExecuteMoves()
     {
         yield return null;
+        playerSpriteAnimator.SetBool("Moving", true);
 
         if(!executingMoves)
         {
@@ -153,6 +163,20 @@ public class PlayerScript : TileItemScript
                 }
                 else
                 {
+                    playerSpriteAnimator.SetBool("Moving", false);
+                    while(!playerSpriteAnimator.GetCurrentAnimatorStateInfo(0).IsName("PlayerIdle"))
+                    {
+                        yield return null;
+                    }
+
+                    swordAnimator.SetTrigger("AttackAnimation");
+                    yield return null;
+                    while(swordAnimator.gameObject.transform.rotation.z != -110)
+                    {
+                        Debug.Log(swordAnimator.gameObject.transform.rotation);
+                        yield return null;
+                    }
+
                     transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(path[0])).DamageHeldItem();
                     // Debug.Log("Did an attack >:D");
                     path.RemoveAt(0);
@@ -161,8 +185,9 @@ public class PlayerScript : TileItemScript
 
             executingMoves = false;
             ResetMovementPath();
-            movementMarker.SetActive(true);
+            // movementMarker.SetActive(true);
         }
+        playerSpriteAnimator.SetBool("Moving", false);
         
         EnemyScript.Instance.GetToPlayer();
     }
@@ -172,6 +197,7 @@ public class PlayerScript : TileItemScript
         lineRender.positionCount = 1;
         lineRender.SetPosition(0, transform.position);
         movementMarker.transform.position = transform.position;
+        movementMarker.SetActive(false);
     }
 
     public bool CheckDirectionForMovement(Vector2 direction)
