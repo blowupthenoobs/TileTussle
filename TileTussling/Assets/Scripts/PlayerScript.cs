@@ -171,9 +171,8 @@ public class PlayerScript : TileItemScript
 
                     swordAnimator.SetTrigger("AttackAnimation");
                     yield return null;
-                    while(swordAnimator.gameObject.transform.rotation.z != -110)
+                    while(swordAnimator.gameObject.transform.rotation.eulerAngles.z != 250)
                     {
-                        Debug.Log(swordAnimator.gameObject.transform.rotation);
                         yield return null;
                     }
 
