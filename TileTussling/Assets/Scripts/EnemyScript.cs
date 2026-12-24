@@ -14,6 +14,7 @@ public class EnemyScript : TileItemScript
 
     //Animation Stuff
     [SerializeField] Animator enemySpriteAnimator;
+    [SerializeField] Animator swordAnimator;
 
     private struct path
     {
@@ -91,6 +92,18 @@ public class EnemyScript : TileItemScript
             }
             else
             {
+                    enemySpriteAnimator.SetBool("Moving", false);
+                    while(!enemySpriteAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+                    {
+                        yield return null;
+                    }
+
+                    swordAnimator.SetTrigger("AttackAnimation");
+                    yield return null;
+                    while(swordAnimator.gameObject.transform.rotation.eulerAngles.z != 110)
+                    {
+                        yield return null;
+                    }
                 transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).DamageHeldItem();
                 // Debug.Log("Did an attack >:D");
                 brokeWall = true;
