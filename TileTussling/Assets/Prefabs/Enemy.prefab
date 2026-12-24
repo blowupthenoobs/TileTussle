@@ -100,12 +100,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hp: 1
+  animator: {fileID: 7326792719297183240}
   obstacleInPathPenalty: 4
   moveSpeed: 5
   moveActions: 5
   executingMoves: 0
   enemySpriteAnimator: {fileID: 7326792719297183240}
   swordAnimator: {fileID: 758215723937686149}
+  swordHolder: {fileID: 0}
 --- !u!1 &2189092009872167799
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,6 +21,9 @@ public class PlayerScript : TileItemScript
     //Animations Stuffs
     [SerializeField] Animator playerSpriteAnimator;
     [SerializeField] Animator swordAnimator;
+    [SerializeField] GameObject swordHolder;
+    [SerializeField] Vector2 initialOffset;
+
 
     void Awake()
     {
@@ -32,7 +35,7 @@ public class PlayerScript : TileItemScript
     // Update is called once per frame
     void Update()
     {
-        if(!executingMoves)
+        if(!executingMoves && !EnemyScript.Instance.executingMoves)
         {
             if(Input.GetKeyDown(KeyCode.W))
                 PlanMove(Vector2.up);
@@ -169,6 +172,9 @@ public class PlayerScript : TileItemScript
                         yield return null;
                     }
 
+                    swordHolder.transform.position = transform.position + (Vector3)initialOffset + (Vector3)GetDirectionOfAction(path[0]);
+
+
                     swordAnimator.SetTrigger("AttackAnimation");
                     yield return null;
                     while(swordAnimator.gameObject.transform.rotation.eulerAngles.z != 250)
@@ -179,6 +185,13 @@ public class PlayerScript : TileItemScript
                     transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(path[0])).DamageHeldItem();
                     // Debug.Log("Did an attack >:D");
                     path.RemoveAt(0);
+
+                    
+                    while(!swordAnimator.GetCurrentAnimatorStateInfo(0).IsName("IdleSword"))
+                    {
+                        yield return null;
+                    }
+                    swordHolder.transform.position = transform.position;
                 }
             }
 
@@ -188,7 +201,10 @@ public class PlayerScript : TileItemScript
         }
         playerSpriteAnimator.SetBool("Moving", false);
         
-        EnemyScript.Instance.GetToPlayer();
+        if(EnemyScript.Instance != null)
+            EnemyScript.Instance.GetToPlayer();
+        else
+            Debug.Log("You win :D");
     }
 
     public void ResetMovementPath()

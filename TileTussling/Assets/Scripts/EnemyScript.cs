@@ -15,6 +15,7 @@ public class EnemyScript : TileItemScript
     //Animation Stuff
     [SerializeField] Animator enemySpriteAnimator;
     [SerializeField] Animator swordAnimator;
+    [SerializeField] GameObject swordHolder;
 
     private struct path
     {

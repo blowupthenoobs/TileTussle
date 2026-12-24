@@ -402,6 +402,8 @@ MonoBehaviour:
   attackMarkerColor: {r: 1, g: 0.22327036, b: 0.22327036, a: 1}
   playerSpriteAnimator: {fileID: 7854731225076098391}
   swordAnimator: {fileID: 5611162538914671556}
+  swordHolder: {fileID: 3136314991926818577}
+  initialOffset: {x: -0.7, y: -0.3}
 --- !u!1 &2220735119989380309
 GameObject:
   m_ObjectHideFlags: 0
