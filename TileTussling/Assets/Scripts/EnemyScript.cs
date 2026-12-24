@@ -12,6 +12,9 @@ public class EnemyScript : TileItemScript
     [SerializeField] int moveActions;
     public bool executingMoves;
 
+    //Animation Stuff
+    [SerializeField] Animator enemySpriteAnimator;
+
     private struct path
     {
         public List<MoveAction> actionList;
@@ -63,9 +66,11 @@ public class EnemyScript : TileItemScript
 
     private IEnumerator FollowPath(List<MoveAction> trail)
     {
+        
         executingMoves = true;
         yield return null;
 
+        enemySpriteAnimator.SetBool("Moving", true);
         var lastWayPoint = transform.position;
         var spacesTraveled = 0;
         var brokeWall = false;
@@ -95,6 +100,7 @@ public class EnemyScript : TileItemScript
         if(spacesTraveled == trail.Count && !brokeWall)
             Debug.Log("Caught Player :O");
         
+        enemySpriteAnimator.SetBool("Moving", false);
         executingMoves = false;
     }
 
