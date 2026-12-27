@@ -67,6 +67,8 @@ public class PlayerScript : TileItemScript
 
             if(path.Count == 0)
                 movementMarker.SetActive(false);
+
+            movementMarker.GetComponent<SpriteRenderer>().sortingOrder = -(int)movementMarker.transform.position.y - 1;
         }
         else if(!IsAttackAction(path[path.Count - 1]))
         {
@@ -96,6 +98,7 @@ public class PlayerScript : TileItemScript
             movementMarker.transform.position = movementMarker.transform.position + (Vector3)direction;
             lineRender.positionCount++;
             lineRender.SetPosition(lineRender.positionCount - 1, lineRender.GetPosition(lineRender.positionCount - 2) + (Vector3)direction);
+            movementMarker.GetComponent<SpriteRenderer>().sortingOrder = -(int)movementMarker.transform.position.y + 1;
         }
     }
 
@@ -113,6 +116,7 @@ public class PlayerScript : TileItemScript
                 movementMarker.transform.position = movementMarker.transform.position + (Vector3)direction;
                 lineRender.positionCount++;
                 lineRender.SetPosition(lineRender.positionCount - 1, lineRender.GetPosition(lineRender.positionCount - 2) + (Vector3)direction);
+                movementMarker.GetComponent<SpriteRenderer>().sortingOrder = -(int)movementMarker.transform.position.y - 1;
             }
             else
             {
@@ -120,7 +124,9 @@ public class PlayerScript : TileItemScript
                 movementMarker.transform.position = movementMarker.transform.position + (Vector3)direction;
                 lineRender.positionCount++;
                 lineRender.SetPosition(lineRender.positionCount - 1, lineRender.GetPosition(lineRender.positionCount - 2) + (Vector3)direction);
+                movementMarker.GetComponent<SpriteRenderer>().sortingOrder = -(int)movementMarker.transform.position.y + 1;
             }
+
         }
     }
 
@@ -212,6 +218,7 @@ public class PlayerScript : TileItemScript
         lineRender.positionCount = 1;
         lineRender.SetPosition(0, transform.position);
         movementMarker.transform.position = transform.position;
+        movementMarker.GetComponent<SpriteRenderer>().sortingOrder = gameObject.GetComponent<SpriteRenderer>().sortingOrder - 1;
         movementMarker.SetActive(false);
     }
 

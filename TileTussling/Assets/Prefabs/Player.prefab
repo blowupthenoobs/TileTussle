@@ -232,7 +232,7 @@ LineRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -100
   m_Positions: []
   m_Parameters:
     serializedVersion: 3
@@ -395,7 +395,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: 1
   animator: {fileID: 7854731225076098391}
-  spriteLayerOffset: 2
   movementMarker: {fileID: 636201336870573986}
   path: 
   maxMoves: 4
