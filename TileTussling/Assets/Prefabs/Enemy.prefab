@@ -101,6 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: 1
   animator: {fileID: 7326792719297183240}
+  spriteLayerOffset: 2
   obstacleInPathPenalty: 4
   moveSpeed: 5
   moveActions: 5

@@ -36,4 +36,9 @@ public class TileItemScript : MonoBehaviour
         obsticalRunningAnimation = false;
         Destroy(gameObject);
     }
+
+    public void UpdateSpriteOrder(int layer)
+    {
+        animator.gameObject.GetComponent<SpriteRenderer>().sortingOrder = -layer;
+    }
 }

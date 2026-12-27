@@ -395,6 +395,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: 1
   animator: {fileID: 7854731225076098391}
+  spriteLayerOffset: 2
   movementMarker: {fileID: 636201336870573986}
   path: 
   maxMoves: 4

@@ -52,6 +52,7 @@ public class TileScript : MonoBehaviour
     {
         heldItem = item;
         item.transform.SetParent(transform);
+        heldItem.SendMessage("UpdateSpriteOrder", transform.position.y);
     }
 
     public void RelinquishItem()

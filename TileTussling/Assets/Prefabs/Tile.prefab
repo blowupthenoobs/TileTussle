@@ -73,7 +73,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -10000
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.25157225, g: 0.25157225, b: 0.25157225, a: 1}
   m_FlipX: 0
@@ -97,5 +97,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 316364a944976614fba49aeade36546e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  occupied: 0
   tileType: 0
+  heldItem: {fileID: 0}
+  topTile: {fileID: 0}
+  rightTile: {fileID: 0}
+  bottomTile: {fileID: 0}
+  leftTile: {fileID: 0}
