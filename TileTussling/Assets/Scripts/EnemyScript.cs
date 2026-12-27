@@ -16,6 +16,7 @@ public class EnemyScript : TileItemScript
     [SerializeField] Animator enemySpriteAnimator;
     [SerializeField] Animator swordAnimator;
     [SerializeField] GameObject swordHolder;
+    [SerializeField] Vector2 initialOffset;
 
     private struct path
     {
@@ -93,26 +94,65 @@ public class EnemyScript : TileItemScript
             }
             else
             {
-                    enemySpriteAnimator.SetBool("Moving", false);
-                    while(!enemySpriteAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
-                    {
-                        yield return null;
-                    }
-
-                    swordAnimator.SetTrigger("AttackAnimation");
+                enemySpriteAnimator.SetBool("Moving", false);
+                while(!enemySpriteAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+                {
                     yield return null;
-                    while(swordAnimator.gameObject.transform.rotation.eulerAngles.z != 110)
-                    {
-                        yield return null;
-                    }
+                }
+
+                swordHolder.transform.position = transform.position + (Vector3)initialOffset + (Vector3)GetDirectionOfAction(trail[spacesTraveled]);
+
+                swordAnimator.SetTrigger("AttackAnimation");
+                yield return null;
+                while(swordAnimator.gameObject.transform.rotation.eulerAngles.z != 110)
+                {
+                    yield return null;
+                }
+
                 transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(GetDirectionOfAction(trail[spacesTraveled])).DamageHeldItem();
                 // Debug.Log("Did an attack >:D");
                 brokeWall = true;
+
+                
+                while(!swordAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+                {
+                    yield return null;
+                }
+                swordHolder.transform.position = transform.position;
             }
         }
 
         if(spacesTraveled == trail.Count && !brokeWall)
-            Debug.Log("Caught Player :O");
+        {
+            
+            enemySpriteAnimator.SetBool("Moving", false);
+            while(!enemySpriteAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+            {
+                yield return null;
+            }
+
+            swordHolder.transform.position = transform.position + (Vector3)initialOffset + PlayerScript.player.transform.position - transform.position;
+
+            swordAnimator.SetTrigger("AttackAnimation");
+            yield return null;
+            while(swordAnimator.gameObject.transform.rotation.eulerAngles.z != 110)
+            {
+                yield return null;
+            }
+
+            transform.parent.gameObject.GetComponent<TileScript>().GetNeighborOfDirection(PlayerScript.player.transform.position - transform.position).DamageHeldItem();
+            // Debug.Log("Did an attack >:D");
+            brokeWall = true;
+
+            
+            while(!swordAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+            {
+                yield return null;
+            }
+            swordHolder.transform.position = transform.position;
+
+            // Debug.Log("Caught Player :O");
+        }
         
         enemySpriteAnimator.SetBool("Moving", false);
         executingMoves = false;

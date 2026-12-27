@@ -394,6 +394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hp: 1
+  animator: {fileID: 7854731225076098391}
   movementMarker: {fileID: 636201336870573986}
   path: 
   maxMoves: 4
