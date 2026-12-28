@@ -11,6 +11,11 @@ public class TileScript : MonoBehaviour
     public GameObject heldItem;
 
     public TileScript topTile, rightTile, bottomTile, leftTile;
+    public Sprite grassTile;
+    public Sprite redFlowerTile;
+    public Sprite whiteFlowerTile;
+    public Sprite sandTile;
+    public Sprite waterTile;
     public static UnityAction clearTileEffects;
     
     void Awake()
@@ -45,7 +50,8 @@ public class TileScript : MonoBehaviour
             tileType = TileType.grass;    
         }
         
-        GetComponent<SpriteRenderer>().color = GetTileColor(tileType);
+        GetComponent<SpriteRenderer>().color = Color.white;
+        GetComponent<SpriteRenderer>().sprite = GetTileSprite(tileType);
     }
 
     public void ObtainItem(GameObject item)
@@ -145,24 +151,44 @@ public class TileScript : MonoBehaviour
     }
     private void ResetTileColor()
     {
-        GetComponent<SpriteRenderer>().color = GetTileColor(tileType);
+        GetComponent<SpriteRenderer>().color = Color.white;
     }
-    public Color GetTileColor(TileType type)
+
+    public Sprite GetTileSprite(TileType type)
     {
         switch(type)
         {
             case TileType.empty:
-                return new Color(64f/255f, 64f/255f, 64f/255f, 1);
+                return waterTile;
             case TileType.grass:
-                return Color.green;
+                return grassTile;
             case TileType.sand:
-                return Color.yellow;
+                return sandTile;
             case TileType.playerGrass:
-                return Color.green;
+                return grassTile;
             case TileType.enemyGrass:
-                return Color.green;
+                return grassTile;
             default:
-                return Color.magenta;
+                return waterTile;
         }
     }
+
+    // public Color GetTileColor(TileType type) //Depricated
+    // {
+    //     switch(type)
+    //     {
+    //         case TileType.empty:
+    //             return new Color(64f/255f, 64f/255f, 64f/255f, 1);
+    //         case TileType.grass:
+    //             return Color.green;
+    //         case TileType.sand:
+    //             return Color.yellow;
+    //         case TileType.playerGrass:
+    //             return Color.green;
+    //         case TileType.enemyGrass:
+    //             return Color.green;
+    //         default:
+    //             return Color.magenta;
+    //     }
+    // }
 }
