@@ -103,3 +103,8 @@ MonoBehaviour:
   rightTile: {fileID: 0}
   bottomTile: {fileID: 0}
   leftTile: {fileID: 0}
+  grassTile: {fileID: 21300000, guid: 282681bddc007724fbd14449b0418806, type: 3}
+  redFlowerTile: {fileID: 21300000, guid: f184708ac83d1f3469201468a76e2eb9, type: 3}
+  whiteFlowerTile: {fileID: 21300000, guid: a7127fcab81ff094180ceba3bb9365f4, type: 3}
+  sandTile: {fileID: 21300000, guid: 65a492dc0df198846879f34768194540, type: 3}
+  waterTile: {fileID: 21300000, guid: 9fdef46989c372a46b6ef02567d842a5, type: 3}

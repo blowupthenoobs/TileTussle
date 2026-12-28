@@ -7,6 +7,16 @@ public class TileItemScript : MonoBehaviour
     [SerializeField] int hp = 1;
     public Animator animator;
     public static bool obsticalRunningAnimation;
+    [SerializeField] Sprite[] spriteVarients;
+
+    void Start()
+    {
+        if(spriteVarients.Length > 0)
+        {
+            animator.gameObject.GetComponent<SpriteRenderer>().sprite = spriteVarients[Random.Range(0, spriteVarients.Length)];
+            animator.gameObject.GetComponent<SpriteRenderer>().color = Color.white;
+        }
+    }
     
     public void AttackItem()
     {
@@ -16,13 +26,13 @@ public class TileItemScript : MonoBehaviour
             DestroyItem();
     }
 
-    public void DestroyItem()
+    public virtual void DestroyItem()
     {
         transform.parent.gameObject.GetComponent<TileScript>().RelinquishItem();
         StartCoroutine(RunDeathAnimation());
     }
 
-    public IEnumerator RunDeathAnimation()
+    public virtual IEnumerator RunDeathAnimation()
     {
         obsticalRunningAnimation = true;
         animator.SetTrigger("Die");
@@ -37,7 +47,7 @@ public class TileItemScript : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void UpdateSpriteOrder(int layer)
+    public virtual void UpdateSpriteOrder(int layer)
     {
         animator.gameObject.GetComponent<SpriteRenderer>().sortingOrder = -layer;
     }
