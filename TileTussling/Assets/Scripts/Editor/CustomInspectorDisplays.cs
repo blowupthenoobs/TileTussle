@@ -71,6 +71,7 @@ public class CustomMapData : PropertyDrawer
                     row.DeleteArrayElementAtIndex(row.arraySize - 1);
             }
         }
+        // position.y += Editor
 
         if(rows.arraySize > 0)
         {
@@ -133,7 +134,7 @@ public class CustomMapData : PropertyDrawer
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
         if(property.FindPropertyRelative("matrix").arraySize > 0)
-            return 80 + property.FindPropertyRelative("matrix").GetArrayElementAtIndex(0).FindPropertyRelative("tiles").arraySize * 12;
+            return 40 + property.FindPropertyRelative("matrix").GetArrayElementAtIndex(0).FindPropertyRelative("tiles").arraySize * 16;
         else
             return 20 * 12;
     }
