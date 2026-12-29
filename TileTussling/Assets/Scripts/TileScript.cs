@@ -167,6 +167,10 @@ public class TileScript : MonoBehaviour
                 return waterTile;
             case TileType.grass:
                 return grassTile;
+            case TileType.redFlowerGrass:
+                return redFlowerTile;
+            case TileType.whiteFlowerGrass:
+                return whiteFlowerTile;
             case TileType.sand:
                 return sandTile;
             case TileType.playerGrass:

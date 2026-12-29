@@ -181,7 +181,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.3005023, g: 0.7425957, b: 0.8930817, a: 1}
+  m_Color: {r: 0.3005023, g: 0.7425957, b: 0.8930817, a: 0.78431374}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -395,12 +395,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hp: 1
   animator: {fileID: 7854731225076098391}
+  spriteVarients: []
   movementMarker: {fileID: 636201336870573986}
   path: 
   maxMoves: 4
   moveSpeed: 3
-  normalMarkerColor: {r: 0.3019608, g: 0.7411765, b: 0.8941177, a: 1}
-  attackMarkerColor: {r: 1, g: 0.22327036, b: 0.22327036, a: 1}
+  normalMarkerColor: {r: 0.3019608, g: 0.7411765, b: 0.8941177, a: 0.92156863}
+  attackMarkerColor: {r: 1, g: 0.22327036, b: 0.22327036, a: 0.92156863}
   playerSpriteAnimator: {fileID: 7854731225076098391}
   swordAnimator: {fileID: 5611162538914671556}
   swordHolder: {fileID: 3136314991926818577}

@@ -39,7 +39,8 @@ public class TileManagerScript : MonoBehaviour
     {
         TileScript.clearTileEffects = null;
         GenerateGrid();
-        RandomlyGenerateObstical(3, rock);
+        RandomlyGenerateObstical(mapData.rockSpawns, rock);
+        RandomlyGenerateObstical(mapData.treeSpawns, tree);
     }
 
     void GenerateGrid()

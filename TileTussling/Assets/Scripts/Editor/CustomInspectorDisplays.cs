@@ -100,6 +100,10 @@ public class CustomMapData : PropertyDrawer
                 return Color.green;
             case TileType.sand:
                 return Color.yellow;
+            case TileType.redFlowerGrass:
+                return new Color(247f/255f, 161f/255f, 232f/255f, 1);
+            case TileType.whiteFlowerGrass:
+                return new Color(247f/255f, 161f/255f, 232f/255f, 1);
             case TileType.treeGrass:
                 return new Color(151f/255f, 111f/255f, 55f/255f, 1);
             case TileType.rockGrass:
