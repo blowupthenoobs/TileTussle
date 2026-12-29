@@ -53,4 +53,9 @@ public class MenuControlsScript : MonoBehaviour
     {
         SceneManager.LoadScene("GameLevel");
     }
+
+    public void ToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }
