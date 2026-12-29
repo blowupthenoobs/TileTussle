@@ -39,6 +39,11 @@ public class TileScript : MonoBehaviour
             ObtainItem(Instantiate(TileManagerScript.Instance.rock, transform.position, transform.rotation));
             tileType = TileType.sand;    
         }
+        if(type == TileType.treeGrass)
+        {
+            ObtainItem(Instantiate(TileManagerScript.Instance.tree, transform.position, transform.rotation));
+            tileType = TileType.grass;
+        }
         if(type == TileType.playerGrass)
         {
             ObtainItem(Instantiate(TileManagerScript.Instance.playerPrefab, transform.position, transform.rotation));

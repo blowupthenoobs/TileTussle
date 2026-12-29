@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuControlsScript : MonoBehaviour
 {
@@ -46,5 +47,10 @@ public class MenuControlsScript : MonoBehaviour
         MainMenuButton.SetActive(true);
         TileScript.clearTileEffects.Invoke();
         gameEnded = true;
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene("GameLevel");
     }
 }

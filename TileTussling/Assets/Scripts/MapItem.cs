@@ -8,7 +8,8 @@ using MapStuff;
 public class MapItem : ScriptableObject
 {
     [SerializeField]
-    public Map map;
+    public Map map = new Map();
     public int treeSpawns;
     public int rockSpawns;
+    public List<int> seed = new List<int>();
 }

@@ -17,6 +17,7 @@ public class TileManagerScript : MonoBehaviour
 
     public GameObject tree;
     public GameObject rock;
+    private int seededItems;
 
 
     [SerializeField] private GameObject testMarker;
@@ -36,6 +37,7 @@ public class TileManagerScript : MonoBehaviour
 
     void Start()
     {
+        TileScript.clearTileEffects = null;
         GenerateGrid();
         RandomlyGenerateObstical(3, rock);
     }
@@ -156,5 +158,16 @@ public class TileManagerScript : MonoBehaviour
                 }
             }
         }
+    }
+
+    public int GetSeedNumber()
+    {
+        if(seededItems < mapData.seed.Count)
+        {
+            seededItems++;    
+            return mapData.seed[seededItems - 1];
+        }
+        else
+            return -1;
     }
 }

@@ -71,7 +71,6 @@ public class CustomMapData : PropertyDrawer
                     row.DeleteArrayElementAtIndex(row.arraySize - 1);
             }
         }
-        // position.y += Editor
 
         if(rows.arraySize > 0)
         {
@@ -101,6 +100,8 @@ public class CustomMapData : PropertyDrawer
                 return Color.green;
             case TileType.sand:
                 return Color.yellow;
+            case TileType.treeGrass:
+                return new Color(151f/255f, 111f/255f, 55f/255f, 1);
             case TileType.rockGrass:
                 return Color.gray;
             case TileType.rockSand:

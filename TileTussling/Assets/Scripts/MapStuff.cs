@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace MapStuff
 {
-    public enum TileType {empty, grass, sand, rockGrass, rockSand, playerGrass, enemyGrass};
+    public enum TileType {empty, grass, redFlowerGrass, whiteFlowerGrass, sand, treeGrass, rockGrass, rockSand, playerGrass, enemyGrass};
 
     [System.Serializable]
     public struct Map

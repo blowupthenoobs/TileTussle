@@ -212,4 +212,3 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8d33c00d861391547b186e6877d1aff0, type: 3}
   - {fileID: 21300000, guid: c8ee263cca3ed584bbae9a5b33054a6a, type: 3}
   - {fileID: 21300000, guid: baf48606fc84bd44798950a18830b444, type: 3}
-  runVarientRandomization: 1

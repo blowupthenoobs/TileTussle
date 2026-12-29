@@ -372,7 +372,7 @@ MonoBehaviour:
   mapData: {fileID: 11400000, guid: c9e8fe7597a938746a5ab226f62cb4b6, type: 2}
   playerPrefab: {fileID: 1816178482684220072, guid: 5f5aa9f524969b74eb7c5b4f4348ffc1, type: 3}
   enemyPrefab: {fileID: 371282361323972519, guid: f9d1eecdc4f651b42a7afe6bd0117f01, type: 3}
-  tree: {fileID: 0}
+  tree: {fileID: 8120025697942630699, guid: 9aed8984fcca63e488d1afd13995c0e9, type: 3}
   rock: {fileID: 8120025697942630699, guid: ec572e216039b1841ab5903cb5957097, type: 3}
   testMarker: {fileID: 1438062679207534142, guid: 846c8ddffe872e14f8d0b20baa9e778b, type: 3}
   shoots: 100
@@ -638,7 +638,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 49655055}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 58785555}
+        m_TargetAssemblyTypeName: MenuControlsScript, Assembly-CSharp
+        m_MethodName: RestartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &623907494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1068,7 +1080,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1854470200}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 58785555}
+        m_TargetAssemblyTypeName: MenuControlsScript, Assembly-CSharp
+        m_MethodName: RestartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1958906434
 GameObject:
   m_ObjectHideFlags: 0

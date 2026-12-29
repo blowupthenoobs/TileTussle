@@ -13,8 +13,13 @@ public class TileItemScript : MonoBehaviour
     {
         if(spriteVarients.Length > 0)
         {
-            animator.gameObject.GetComponent<SpriteRenderer>().sprite = spriteVarients[Random.Range(0, spriteVarients.Length)];
-            animator.gameObject.GetComponent<SpriteRenderer>().color = Color.white;
+            int seed = TileManagerScript.Instance.GetSeedNumber();
+
+            if(seed != -1)
+                animator.gameObject.GetComponent<SpriteRenderer>().sprite = spriteVarients[seed % spriteVarients.Length];           
+            else
+                animator.gameObject.GetComponent<SpriteRenderer>().sprite = spriteVarients[Random.Range(0, spriteVarients.Length)];
+            animator.gameObject.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
         }
     }
     
@@ -24,6 +29,27 @@ public class TileItemScript : MonoBehaviour
 
         if(hp <= 0)
             DestroyItem();
+        else
+            HurtItem();
+    }
+
+    public virtual void HurtItem()
+    {
+        StartCoroutine(RunHurtAnimation());
+    }
+
+    public virtual IEnumerator RunHurtAnimation()
+    {
+        obsticalRunningAnimation = true;
+        animator.SetTrigger("Hurt");
+        yield return null;
+
+        while(animator.GetCurrentAnimatorStateInfo(0).IsName("HurtAnimation"))
+        {
+            yield return null;
+        }
+
+        obsticalRunningAnimation = false;
     }
 
     public virtual void DestroyItem()
