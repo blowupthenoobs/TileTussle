@@ -36,19 +36,23 @@ public class CameraControls : MonoBehaviour
         // testPoint.transform.position = transform.position - new Vector3(cam.orthographicSize * cam.aspect, cam.orthographicSize);
         ClampPosition();
 
-        if(Input.GetMouseButtonDown(0))
+        if(!MenuControlsScript.Instance.gameEnded)
         {
-            TileScript.clearTileEffects.Invoke();
-            var clickPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            clickPoint += new Vector3(.5f, .5f);
-            TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>().GetTilesOfDistance(4);
-            // EnemyScript.Instance.Temp(TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>());
-        }
+            if(Input.GetMouseButtonDown(0))
+            {
+                TileScript.clearTileEffects.Invoke();
+                var clickPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                clickPoint += new Vector3(.5f, .5f);
+                TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>().GetTilesOfDistance(4);
+                // EnemyScript.Instance.Temp(TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>());
+            }
 
-        if(Input.GetKey(KeyCode.LeftShift))
-            Hover();
-        if(Input.GetKeyUp(KeyCode.LeftShift))
-            TileScript.clearTileEffects.Invoke();
+            if(Input.GetKey(KeyCode.LeftShift))
+                Hover();
+            if(Input.GetKeyUp(KeyCode.LeftShift))
+                TileScript.clearTileEffects.Invoke();
+        }
+        
     }
 
     public void Hover()

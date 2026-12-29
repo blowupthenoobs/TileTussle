@@ -210,7 +210,8 @@ public class PlayerScript : TileItemScript
         if(EnemyScript.Instance != null)
             EnemyScript.Instance.GetToPlayer();
         else
-            Debug.Log("You win :D");
+            MenuControlsScript.Instance.WinGame();
+            // Debug.Log("You win :D");
     }
 
     public void ResetMovementPath()

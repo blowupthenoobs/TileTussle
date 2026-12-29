@@ -150,7 +150,7 @@ public class EnemyScript : TileItemScript
                 yield return null;
             }
             swordHolder.transform.position = transform.position;
-
+            MenuControlsScript.Instance.LoseGame();
             // Debug.Log("Caught Player :O");
         }
         
