@@ -5,9 +5,34 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuScript : MonoBehaviour
 {
+    [SerializeField] List<MapItem> maps = new List<MapItem>();
+    public static List<MapItem> mapList;
+    private static int currentMapIndex = -1;
+
+    void Awake()
+    {
+        currentMapIndex = -1;
+        if(mapList == null)
+            mapList = maps;
+    }
+
+    public void SelectLevel(int index)
+    {
+        currentMapIndex = index;
+        TileManagerScript.mapData = mapList[currentMapIndex];
+        SceneManager.LoadScene("GameLevel");
+    }
+
+    public static void SetNextLevel()
+    {
+        currentMapIndex++;
+        TileManagerScript.mapData = mapList[currentMapIndex];
+        SceneManager.LoadScene("GameLevel");
+    }
+
     public void StartGame()
     {
-        SceneManager.LoadScene("GameLevel");
+        SelectLevel(0);
     }
 
     public void QuitGame()

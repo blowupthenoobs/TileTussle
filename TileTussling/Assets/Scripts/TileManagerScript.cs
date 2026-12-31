@@ -11,7 +11,7 @@ public class TileManagerScript : MonoBehaviour
 
     [SerializeField] private GameObject tilePrefab;
     [SerializeField] GameObject cameraObject;
-    [SerializeField] MapItem mapData;
+    public static MapItem mapData;
     public GameObject playerPrefab;
     public GameObject enemyPrefab;
 
