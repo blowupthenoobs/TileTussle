@@ -52,6 +52,13 @@ public class CameraControls : MonoBehaviour
             if(Input.GetKeyUp(KeyCode.LeftShift))
                 TileScript.clearTileEffects.Invoke();
         }
+        else
+        {
+            if(Input.GetMouseButtonDown(0))
+            {
+                MenuControlsScript.Instance.ClickDialog();
+            }
+        }
         
     }
 

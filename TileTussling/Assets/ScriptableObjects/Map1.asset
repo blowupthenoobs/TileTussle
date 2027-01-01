@@ -33,3 +33,5 @@ MonoBehaviour:
   treeSpawns: 0
   rockSpawns: 3
   seed: 040000000200000008000000010000000400000005000000
+  dialog:
+  - Here is some test dialog...

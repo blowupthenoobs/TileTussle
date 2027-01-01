@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class MenuControlsScript : MonoBehaviour
 {
@@ -11,7 +12,15 @@ public class MenuControlsScript : MonoBehaviour
     [SerializeField] GameObject MainMenuButton;
     [SerializeField] GameObject RestartButton;
     [SerializeField] GameObject NextLevelButton;
+    [SerializeField] GameObject DialogBoxStuff;
+    [SerializeField] TMP_Text dialogHolder;
+    [SerializeField] Animator knightAnimator;
     public bool gameEnded = false;
+    public static bool ranDialogAlready;
+    private int dialogIndex;
+    [SerializeField] float dialogSpeed;
+    private bool clickedDialog;
+    // public bool runningDialog;
 
 
     void Awake()
@@ -27,6 +36,52 @@ public class MenuControlsScript : MonoBehaviour
         MainMenuButton.SetActive(false);
         RestartButton.SetActive(false);
         NextLevelButton.SetActive(false);
+        DialogBoxStuff.SetActive(false);
+    }
+
+    public void OpenDialogBox(List<string> dialog)
+    {
+        DialogBoxStuff.SetActive(true);
+        gameEnded = true;
+        StartCoroutine(RunDialog(dialog));
+    }
+
+    public IEnumerator RunDialog(List<string> dialog)
+    {
+        yield return null;
+
+        while(dialogIndex < dialog.Count)
+        {
+            while(dialogHolder.text != dialog[dialogIndex])
+            {
+                if(!clickedDialog)
+                {
+                    yield return new WaitForSeconds(dialogSpeed);
+                    dialogHolder.text += dialog[dialogIndex][dialogHolder.text.Length];
+                }
+                else
+                    dialogHolder.text = dialog[dialogIndex];
+            }
+            clickedDialog = false;
+
+            while(!clickedDialog)
+            {
+                yield return null;
+            }
+
+            dialogHolder.text = "";
+            clickedDialog = false;
+            dialogIndex++;
+        }
+
+        gameEnded = false;
+        ranDialogAlready = true;
+        DialogBoxStuff.SetActive(false);
+    }
+
+    public void ClickDialog()
+    {
+        clickedDialog = true;
     }
 
     public void LoseGame()

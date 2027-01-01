@@ -41,6 +41,9 @@ public class TileManagerScript : MonoBehaviour
         GenerateGrid();
         RandomlyGenerateObstical(mapData.rockSpawns, rock);
         RandomlyGenerateObstical(mapData.treeSpawns, tree);
+
+        if(!MenuControlsScript.ranDialogAlready)
+            MenuControlsScript.Instance.OpenDialogBox(mapData.dialog);
     }
 
     void GenerateGrid()

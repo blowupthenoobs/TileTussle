@@ -12,4 +12,5 @@ public class MapItem : ScriptableObject
     public int treeSpawns;
     public int rockSpawns;
     public List<int> seed = new List<int>();
+    public List<string> dialog = new List<string>();
 }
