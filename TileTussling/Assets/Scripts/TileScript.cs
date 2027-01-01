@@ -92,13 +92,13 @@ public class TileScript : MonoBehaviour
 
     public void MakeRed()
     {
-        if(heldItem != null && heldItem.tag != "Player")
+        if(heldItem != null)
             GetComponent<SpriteRenderer>().color = Color.red;
     }
 
-    public void GetTilesOfDistance(int distance)
+    public void GetTilesOfDistance(int distance, Vector2 start)
     {
-        if(heldItem != null && heldItem.tag != "Player")
+        if(heldItem != null && start != (Vector2)transform.position)
             MakeRed();
         else if(tileType != TileType.empty)
         {
@@ -106,10 +106,10 @@ public class TileScript : MonoBehaviour
 
             if(distance > 0)
             {
-                rightTile.GetTilesOfDistance(distance - 1);
-                topTile.GetTilesOfDistance(distance - 1);
-                leftTile.GetTilesOfDistance(distance - 1);
-                bottomTile.GetTilesOfDistance(distance - 1);    
+                rightTile.GetTilesOfDistance(distance - 1, start);
+                topTile.GetTilesOfDistance(distance - 1, start);
+                leftTile.GetTilesOfDistance(distance - 1, start);
+                bottomTile.GetTilesOfDistance(distance - 1, start);    
             }
             if(distance == 0)
             {

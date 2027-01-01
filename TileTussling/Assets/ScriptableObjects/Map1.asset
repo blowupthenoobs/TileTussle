@@ -35,10 +35,15 @@ MonoBehaviour:
   seed: 040000000200000008000000010000000400000005000000
   dialog:
   - Beware the dark knights
+  - Jump
   - They are a corrupted and bloodthirsty bunch who have lost their mind
+  - Nothing
   - Whatever has possesed them has made them a fearsome bunch, but they have also
     become quite linear in thinking
+  - Nothing
   - And we can use that to our advantage
+  - Nothing
   - They will always charge at you in the most direct path possible.
+  - Jump
   - So make sure that when the path clears up, you are the one that approaches them,
     and not the other way around

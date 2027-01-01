@@ -77,4 +77,9 @@ public class TileItemScript : MonoBehaviour
     {
         animator.gameObject.GetComponent<SpriteRenderer>().sortingOrder = -layer;
     }
+
+    public virtual int MovableSpaces()
+    {
+        return 0;
+    }
 }

@@ -52,23 +52,30 @@ public class MenuControlsScript : MonoBehaviour
 
         while(dialogIndex < dialog.Count)
         {
-            while(dialogHolder.text != dialog[dialogIndex])
+            if(dialogIndex % 2 == 0)
             {
-                if(!clickedDialog)
+                while(dialogHolder.text != dialog[dialogIndex])
                 {
-                    yield return new WaitForSeconds(dialogSpeed);
-                    dialogHolder.text += dialog[dialogIndex][dialogHolder.text.Length];
+                    if(!clickedDialog)
+                    {
+                        yield return new WaitForSeconds(dialogSpeed);
+                        dialogHolder.text += dialog[dialogIndex][dialogHolder.text.Length];
+                    }
+                    else
+                        dialogHolder.text = dialog[dialogIndex];
                 }
-                else
-                    dialogHolder.text = dialog[dialogIndex];
-            }
-            clickedDialog = false;
+                clickedDialog = false;
 
-            while(!clickedDialog)
-            {
-                yield return null;
-            }
+                while(!clickedDialog)
+                {
+                    yield return null;
+                }
 
+            }
+            else
+                knightAnimator.SetTrigger(dialog[dialogIndex]);
+            
+            
             dialogHolder.text = "";
             clickedDialog = false;
             dialogIndex++;

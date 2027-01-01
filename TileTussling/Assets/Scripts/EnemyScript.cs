@@ -331,4 +331,9 @@ public class EnemyScript : TileItemScript
         Debug.Log("unlisted action: " + action);
         return Vector2.zero;
     }
+
+    public override int MovableSpaces()
+    {
+        return moveActions;
+    }
 }
