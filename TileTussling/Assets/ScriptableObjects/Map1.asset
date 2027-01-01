@@ -34,4 +34,11 @@ MonoBehaviour:
   rockSpawns: 3
   seed: 040000000200000008000000010000000400000005000000
   dialog:
-  - Here is some test dialog...
+  - Beware the dark knights
+  - They are a corrupted and bloodthirsty bunch who have lost their mind
+  - Whatever has possesed them has made them a fearsome bunch, but they have also
+    become quite linear in thinking
+  - And we can use that to our advantage
+  - They will always charge at you in the most direct path possible.
+  - So make sure that when the path clears up, you are the one that approaches them,
+    and not the other way around

@@ -327,7 +327,7 @@ MonoBehaviour:
   dialogHolder: {fileID: 1986876316}
   knightAnimator: {fileID: 1652038253}
   gameEnded: 0
-  dialogSpeed: 0.1
+  dialogSpeed: 0.05
 --- !u!1 &308824957
 GameObject:
   m_ObjectHideFlags: 0

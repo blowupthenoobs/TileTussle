@@ -18,6 +18,7 @@ public class MainMenuScript : MonoBehaviour
 
     public void SelectLevel(int index)
     {
+        MenuControlsScript.ranDialogAlready = false;
         currentMapIndex = index;
         TileManagerScript.mapData = mapList[currentMapIndex];
         SceneManager.LoadScene("GameLevel");
@@ -25,6 +26,7 @@ public class MainMenuScript : MonoBehaviour
 
     public static void SetNextLevel()
     {
+        MenuControlsScript.ranDialogAlready = false;
         currentMapIndex++;
         TileManagerScript.mapData = mapList[currentMapIndex];
         SceneManager.LoadScene("GameLevel");
