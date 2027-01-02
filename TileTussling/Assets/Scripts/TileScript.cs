@@ -17,6 +17,8 @@ public class TileScript : MonoBehaviour
     public Sprite sandTile;
     public Sprite waterTile;
     public static UnityAction clearTileEffects;
+    [SerializeField] GameObject highlighter;
+    [SerializeField] float opacityNumber;
     
     void Awake()
     {
@@ -87,13 +89,21 @@ public class TileScript : MonoBehaviour
 
     public void MakeBlue()
     {
-        GetComponent<SpriteRenderer>().color = Color.blue;
+        var blu = Color.blue;
+        blu.a = opacityNumber/255f;
+        highlighter.GetComponent<SpriteRenderer>().color = blu;
+        highlighter.SetActive(true);
     }
 
     public void MakeRed()
     {
         if(heldItem != null)
-            GetComponent<SpriteRenderer>().color = Color.red;
+        {
+            var reed = Color.red;
+            reed.a = opacityNumber/255f;
+            highlighter.GetComponent<SpriteRenderer>().color = reed;
+            highlighter.SetActive(true);
+        }
     }
 
     public void GetTilesOfDistance(int distance, Vector2 start)
@@ -157,6 +167,7 @@ public class TileScript : MonoBehaviour
     private void ResetTileColor()
     {
         GetComponent<SpriteRenderer>().color = Color.white;
+        highlighter.SetActive(false);
     }
 
     public Sprite GetTileSprite(TileType type)
