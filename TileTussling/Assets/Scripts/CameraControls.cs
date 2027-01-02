@@ -43,7 +43,10 @@ public class CameraControls : MonoBehaviour
                 TileScript.clearTileEffects.Invoke();
                 var clickPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
                 clickPoint += new Vector3(.5f, .5f);
-                TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>().GetTilesOfDistance(4, new Vector2((int)clickPoint.x, (int)clickPoint.y));
+                int spaces = 0;
+                if(TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>().heldItem != null)
+                    spaces = (int)TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y).GetComponent<TileScript>().heldItem.GetComponent<TileItemScript>().MovableSpaces();
+                TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>().GetTilesOfDistance(spaces, new Vector2((int)clickPoint.x, (int)clickPoint.y));
                 // EnemyScript.Instance.Temp(TileManagerScript.Instance.GetTile((int)clickPoint.x, (int)clickPoint.y)?.GetComponent<TileScript>());
             }
 
